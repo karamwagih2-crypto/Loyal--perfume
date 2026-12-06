@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لويال برفيوم | Loyal Perfume - المتجر الإلكتروني</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-2: #20242e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #d4af37;
+      --gold-2: #f0cf65;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0c0e12 0%, #141820 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-2);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .price-banner {
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .price-box {
+      background: var(--card-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .price-box .size {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price-box .range {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-2);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-2);
+      border-color: var(--gold);
+    }
+
+    .stats-bar {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .perfume-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .perfume-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .badge-men {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .badge-women {
+      background: rgba(236, 72, 153, 0.18);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+    }
+
+    .size-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .size-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .size-btn.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .size-btn .ml {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .size-btn .pr {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--gold-2);
+      margin-top: 2px;
+    }
+
+    .custom-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-2);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .custom-price-row input {
+      width: 84px;
+      background: var(--bg);
+      color: var(--gold-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .add-btn:hover {
+      background: var(--gold-2);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-2);
+      margin-bottom: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    .submit-order-btn {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--accent);
+      color: #07150c;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .whatsapp-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: transparent;
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .floating-cart {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 1120px;
+      margin: 0 auto;
+      z-index: 35;
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-title">لويال برفيوم | Loyal Perfume</div>
+        <div class="brand-sub">عطور رجالية ونسائية • اطلب بسهولة واحفظ سلتك</div>
+      </div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog')">الكتالوج (72)</button>
+        <button class="tab-btn" data-tab="cart" onclick="switchTab('cart')">السلة (<span id="navCartCount">0</span>)</button>
+        <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">طلباتي (<span id="navOrdersCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-catalog">
+      <div class="price-banner">
+        <div class="price-box">
+          <div class="size">حجم 30 مل</div>
+          <div class="range">75 – 125 ج.م</div>
+        </div>
+        <div class="price-box">
+          <div class="size">حجم 50 مل</div>
+          <div class="range">125 – 250 ج.م</div>
+        </div>
+        <div class="price-box">
+          <div class="size">حجم 100 مل</div>
+          <div class="range">250 – 400 ج.م</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="ابحث باسم العطر (مثال: سوفاج، كيركي، فانيليا، مسك)..."
+          oninput="renderCatalog()"
+        />
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">الكل (72)</button>
+          <button class="filter-btn" data-filter="men" onclick="setFilter('men')">رجالي (47)</button>
+          <button class="filter-btn" data-filter="women" onclick="setFilter('women')">نسائي (25)</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="resultsCount">عرض 72 عطر</span>
+        <span>اختر الحجم والسعر المناسب ثم أضف للسلة</span>
+      </div>
+
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-cart" class="hidden">
+      <div class="panel">
+        <div class="panel-title">سلة المشتريات المحفوظة</div>
+        <div id="cartItemsContainer"></div>
+        <div id="cartSummary" style="margin-top:12px; font-weight:800; font-size:1.05rem; color:var(--gold-2);"></div>
+      </div>
+
+      <div class="panel" id="checkoutPanel">
+        <div class="panel-title">إتمام الطلب مباشرة</div>
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="customerName">الاسم بالكامل *</label>
+              <input id="customerName" type="text" required placeholder="اكتب اسمك" />
+            </div>
+            <div class="field">
+              <label for="customerPhone">رقم الموبايل *</label>
+              <input id="customerPhone" type="tel" required placeholder="01xxxxxxxxx" />
+            </div>
+            <div class="field">
+              <label for="customerAddress">العنوان بالتفصيل *</label>
+              <input id="customerAddress" type="text" required placeholder="المدينة / الحي / الشارع" />
+            </div>
+            <div class="field">
+              <label for="customerNotes">ملاحظات إضافية</label>
+              <input id="customerNotes" type="text" placeholder="اختياري (مثال: وقت التوصيل)" />
+            </div>
+          </div>
+          <button type="submit" class="submit-order-btn">تأكيد وحفظ الطلب داخل الموقع</button>
+          <button type="button" class="whatsapp-btn" onclick="sendCartViaWhatsApp()">إرسال تفاصيل السلة عبر واتساب</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="hidden">
+      <div class="panel">
+        <div class="panel-title">سجل طلباتك السابقة</div>
+        <div id="ordersContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="floating-cart" onclick="switchTab('cart')">
+    <span>عرض السلة (<span id="floatCount">0</span>)</span>
+    <span>الإجمالي: <span id="floatTotal">0</span> ج.م</span>
+  </button>
+
+  <script>
+    const WHATSAPP_NUMBER = "201227650743";
+
+    const SIZE_RANGES = {
+      "30 مل": { min: 75, max: 125, defaultPrice: 100 },
+      "50 مل": { min: 125, max: 250, defaultPrice: 185 },
+      "100 مل": { min: 250, max: 400, defaultPrice: 325 }
+    };
+
+    const MEN_PERFUMES = [
+      "ايربابورا", "بلاك اوركيد", "اترنتى", "اكوا دى جيو", "سوفاج ديور",
+      "وان مليون لاكى", "عود ابيض", "مسك متسلق", "Bmw", "3g",
+      "روز فانيليا", "سى كى", "كلمات", "بوديسيا", "سنشوال",
+      "توباكو فانيليا", "شيروتى", "كلوب دى نوى", "كيركى", "فانتوم",
+      "لومال الكسير", "بوص ذا سينت", "ذا وان سبورت", "فوياج", "لاكوست بلاك",
+      "بلاتنيوم", "كريد سيلفر", "جيمى شو", "عود بوكيه", "امبريال فالى",
+      "باد بوي", "كاريزما", "شيلز", "ازارو", "فرزاتشى ايروس",
+      "اسكلبشر", "بوما جام", "بلو شانيل", "لابيدوس", "ديور هوم",
+      "جى كى", "روشاز", "بيور xs", "سكسى 212", "كريد ايفنتوس",
+      "اللور سبورت", "اسكندال رجالى"
+    ];
+
+    const WOMEN_PERFUMES = [
+      "كاسيليا", "ليتل سكسى", "ان لاف رولينج", "ايفوريا", "بون بون",
+      "جادور", "اسكادا ميامى", "اوليمبيا برفيوم", "ايدن اسباركلينج", "بلاك ابيوم",
+      "كوبرا", "اورجانزا", "كوكو شانيل", "كوكو نات", "ميد نايت",
+      "جولدن تاتش", "اسكادا كولكشن", "اماريج", "جوتشى رش", "كيالى فانيليا",
+      "كيالى مرشميلو", "برسيف", "فاراوى", "مسك رومان", "مسك طهاره"
+    ];
+
+    const PRODUCTS = [
+      ...MEN_PERFUMES.map((name, idx) => ({ id: "m-" + (idx + 1), name, category: "men" })),
+      ...WOMEN_PERFUMES.map((name, idx) => ({ id: "w-" + (idx + 1), name, category: "women" }))
+    ];
+
+    const STORAGE_KEYS = {
+      cart: "loyal_perfume_cart_v1",
+      orders: "loyal_perfume_orders_v1"
+    };
+
+    let currentFilter = "all";
+    const cardSelections = {};
+
+    PRODUCTS.forEach(p => {
+      cardSelections[p.id] = {
+        size: "50 مل",
+        price: SIZE_RANGES["50 مل"].defaultPrice
+      };
+    });
+
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.cart)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+      updateCartBadges();
+    }
+
+    function loadOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+      updateOrdersBadge();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function switchTab(tabName) {
+      ["catalog", "cart", "orders"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+        document.querySelector(`.tab-btn[data-tab="${t}"]`).classList.toggle("active", t === tabName);
+      });
+      if (tabName === "cart") renderCart();
+      if (tabName === "orders") renderOrders();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderCatalog();
+    }
+
+    function selectSize(productId, size) {
+      const range = SIZE_RANGES[size];
+      cardSelections[productId] = {
+        size,
+        price: range.defaultPrice
+      };
+      renderCatalog();
+    }
+
+    function updateCardPrice(productId, rawVal) {
+      const sel = cardSelections[productId];
+      const range = SIZE_RANGES[sel.size];
+      let val = parseInt(rawVal, 10);
+      if (isNaN(val)) val = range.defaultPrice;
+      if (val < range.min) val = range.min;
+      if (val > range.max) val = range.max;
+      sel.price = val;
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = currentFilter === "all" || p.category === currentFilter;
+        const matchesQuery = !query || p.name.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      document.getElementById("resultsCount").textContent = `عرض ${filtered.length} من أصل ${PRODUCTS.length} عطر`;
+
+      const grid = document.getElementById("catalogGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-msg">لا توجد عطور مطابقة لبحثك الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const sel = cardSelections[p.id];
+        const range = SIZE_RANGES[sel.size];
+        const isMen = p.category === "men";
+        return `
+          <div class="perfume-card">
+            <div>
+              <div class="card-top">
+                <div class="perfume-name">${p.name}</div>
+                <span class="badge ${isMen ? "badge-men" : "badge-women"}">${isMen ? "رجالي" : "نسائي"}</span>
+              </div>
+              <div class="size-options" style="margin-top:10px;">
+                ${Object.keys(SIZE_RANGES).map(sz => {
+                  const r = SIZE_RANGES[sz];
+                  const active = sel.size === sz ? "selected" : "";
+                  return `
+                    <button type="button" class="size-btn ${active}" onclick="selectSize('${p.id}', '${sz}')">
+                      <span class="ml">${sz}</span>
+                      <span class="pr">${r.min}-${r.max}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div class="custom-price-row" style="margin-top:8px;">
+                <span>السعر (${range.min}–${range.max} ج.م):</span>
+                <input
+                  type="number"
+                  min="${range.min}"
+                  max="${range.max}"
+                  value="${sel.price}"
+                  onchange="updateCardPrice('${p.id}', this.value); this.value = cardSelections['${p.id}'].price;"
+                />
+              </div>
+            </div>
+            <button type="button" class="add-btn" onclick="addToCart('${p.id}')">أضف إلى السلة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const sel = cardSelections[productId];
+      const range = SIZE_RANGES[sel.size];
+      const price = Math.min(range.max, Math.max(range.min, Number(sel.price) || range.defaultPrice));
+
+      const cart = loadCart();
+      const existingIndex = cart.findIndex(
+        item => item.productId === product.id && item.size === sel.size && item.price === price
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          key: `${product.id}_${sel.size}_${price}_${Date.now()}`,
+          productId: product.id,
+          name: product.name,
+          category: product.category,
+          size: sel.size,
+          price,
+          qty: 1
+        });
+      }
+
+      saveCart(cart);
+      showToast(`تمت إضافة "${product.name}" (${sel.size}) إلى السلة`);
+    }
+
+    function changeQty(index, delta) {
+      const cart = loadCart();
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      const cart = loadCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function getCartTotals(cart) {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+      return { count, total };
+    }
+
+    function updateCartBadges() {
+      const { count, total } = getCartTotals(loadCart());
+      document.getElementById("navCartCount").textContent = count;
+      document.getElementById("floatCount").textContent = count;
+      document.getElementById("floatTotal").textContent = total;
+    }
+
+    function updateOrdersBadge() {
+      document.getElementById("navOrdersCount").textContent = loadOrders().length;
+    }
+
+    function renderCart() {
+      const cart = loadCart();
+      const container = document.getElementById("cartItemsContainer");
+      const summary = document.getElementById("cartSummary");
+      const checkout = document.getElementById("checkoutPanel");
+
+      if (!cart.length) {
+        container.innerHTML = `<div class="empty-msg">السلة فارغة حالياً. اختر عطراً من الكتالوج للبدء.</div>`;
+        summary.textContent = "";
+        checkout.classList.add("hidden");
+        return;
+      }
+
+      checkout.classList.remove("hidden");
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${item.name} (${item.category === "men" ? "رجالي" : "نسائي"})</strong>
+            <span>الحجم: ${item.size} • سعر الوحدة: ${item.price} ج.م • المجموع: ${item.price * item.qty} ج.م</span>
+          </div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            <button type="button" class="remove-btn" onclick="removeCartItem(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      const { count, total } = getCartTotals(cart);
+      summary.textContent = `إجمالي المنتجات: ${count} • الإجمالي المطلوب: ${total} ج.م`;
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      const cart = loadCart();
+      if (!cart.length) {
+        showToast("السلة فارغة!");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+      const { total } = getCartTotals(cart);
+
+      const order = {
+        id: "LP-" + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString("ar-EG"),
+        customer: { name, phone, address, notes },
+        items: cart,
+        total
+      };
+
+      const orders = loadOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+
+      saveCart([]);
+      document.getElementById("orderForm").reset();
+      showToast(`تم تسجيل طلبك رقم ${order.id} بنجاح!`);
+      switchTab("orders");
+    }
+
+    function sendCartViaWhatsApp() {
+      const cart = loadCart();
+      if (!cart.length) {
+        showToast("أضف منتجات للسلة أولاً");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim() || "غير محدد";
+      const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
+      const address = document.getElementById("customerAddress").value.trim() || "غير محدد";
+      const notes = document.getElementById("customerNotes").value.trim();
+      const { total } = getCartTotals(cart);
+
+      const lines = [
+        "طلب جديد - لويال برفيوم (Loyal Perfume)",
+        `الاسم: ${name}`,
+        `الموبايل: ${phone}`,
+        `العنوان: ${address}`,
+        "الأصناف:",
+        ...cart.map(i => `- ${i.name} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`),
+        `الإجمالي: ${total} ج.م`
+      ];
+      if (notes) lines.push(`ملاحظات: ${notes}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function renderOrders() {
+      const orders = loadOrders();
+      const container = document.getElementById("ordersContainer");
+
+      if (!orders.length) {
+        container.innerHTML = `<div class="empty-msg">لا توجد طلبات مسجلة حتى الآن.</div>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div class="order-head">
+            <strong>رقم الطلب: ${o.id}</strong>
+            <span>${o.date}</span>
+          </div>
+          <div style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">
+            <div><strong>العميل:</strong> ${o.customer.name} • <strong>موبايل:</strong> ${o.customer.phone}</div>
+            <div><strong>العنوان:</strong> ${o.customer.address}</div>
+            ${o.customer.notes ? `<div><strong>ملاحظات:</strong> ${o.customer.notes}</div>` : ""}
+          </div>
+          <div style="font-size:0.9rem; margin-bottom:8px;">
+            ${o.items.map(i => `<div>• ${i.name} (${i.size}) × ${i.qty} — ${i.price * i.qty} ج.م</div>`).join("")}
+          </div>
+          <div style="font-weight:800; color:var(--gold-2);">الإجمالي: ${o.total} ج.م</div>
+        </div>
+      `).join("");
+    }
+
+    renderCatalog();
+    updateCartBadges();
+    updateOrdersBadge();
+  </script>
+</body>
+</html>
